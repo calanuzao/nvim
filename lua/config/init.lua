@@ -22,7 +22,7 @@ Date: Reorganized for better maintainability
 
 local M = {}
 
--- Load core configuration modules in order
+-- Load core configuration modules
 function M.setup()
   -- Load compatibility layer first (preserves existing setup)
   require("calanuzao.compat").setup()

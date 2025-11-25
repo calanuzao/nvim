@@ -7,7 +7,45 @@ return {
   -- JUCE/DSP Audio Development Support
   -- Import JUCE/DSP development plugins
   unpack(require("plugins.juce-dsp")),
-  
+  -- Truncate Long Code lines
+{
+  "rlychrisg/truncateline.nvim",
+  -- NOTE: these keybinds are not set by default and will need to be set
+  -- either here, or wherever you set your keybinds.
+  keys = {
+      {
+          "<leader>l", ":TemporaryToggle<CR>",
+          { noremap = true, silent = true, desc = "TruncateLine temporary toggle" },
+      },
+
+      {
+          "<leader>sl", ":ToggleTruncate<CR>",
+          { noremap = true, silent = true, desc = "TruncateLine toggle" },
+      },
+  },
+  opts = {
+    enabled_on_start = true,
+
+    -- this will be appended to the virtual text to distinguish it from the actual text
+    -- to disable this behaviour, set truncate_str to ""
+    truncate_str = "...",
+
+    -- how many characters from the start of the line should be displayed
+    -- Note: you might want the total of this setting,
+    -- along with truncate_str, to be less than your sidescrolloff
+    -- setting, to prevent obscuring text.
+    line_start_length = 8,
+
+    -- time for in ms for a temporary toggle
+    temporary_toggle_dur = 2000,
+
+    -- which highlight group should be used for virtual text.
+    -- "Comment", or "Normal" are good choices, but anything in
+    -- :highlight can be used. you can also create your own and
+    -- set the colour in your colour scheme's config.
+    hilight_group = "Comment",
+  },
+},
   -- nonsense
   {
     'eandrju/cellular-automaton.nvim',
@@ -153,37 +191,6 @@ return {
     'vidocqh/auto-indent.nvim',
     opts = {},
   },
-  -- beeps sound effects (sound folder is required + plugin configuration)
-{
-    "EggbertFluffle/beepboop.nvim",
-    max_sounds = 20,
-    sound_map = {
-    }
-  },
-  -- 8bit sound effects
-{
-  "jackplus-xyz/player-one.nvim",
-  ---@type PlayerOne.Config
-  opts = {
-      is_enabled = false,
-      master_volume = 0.075,
-      theme = "chiptune", -- "chiptune", "crystal", "synth"
-    },
-},
-  -- homepage tips 
---{
---  "TobinPalmer/Tip.nvim",
---  event = "VimEnter",
---  init = function()
---    -- Default config
---    --- @type Tip.config
---    require("tip").setup({
---      seconds = 2,
---      title = "Tip!",
---      url = "https://vtip.43z.one", -- Or https://vimiscool.tech/neotip
---    })
---  end,
---},
   -- scrollbar
 {
     'Xuyuanp/scrollbar.nvim',
@@ -254,23 +261,6 @@ return {
   'nvim-tree/nvim-web-devicons',
   lazy = true
 },
-  -- Theme Picker
-{
-    "zaldih/themery.nvim",
-    lazy = false,
-    config = function()
-      require("themery").setup({
-        -- add the config here
-      })
-    end
-},
-  -- vim-matlab
-{
-  "daeyun/vim-matlab",
-  dependencies = {
-    "neovim/python-client",
-  },
-},
   -- Neoscroll
 {
     "karb94/neoscroll.nvim",
@@ -280,25 +270,6 @@ return {
         -- Add your custom options here
       })
     end,
-},
-  -- GitHub Copilot
-{
-  "github/copilot.vim",
-  lazy = false,  -- loading immediately
-  config = function()
-    -- enable Copilot globally
-    vim.g.copilot_enabled = false 
-    
-    -- disable the default key mappings for Tab and Shift-Tab
-    vim.g.copilot_no_tab_map = true
-    
-    -- Optional: Custom key mappings
-    vim.api.nvim_set_keymap('i', '<C-N>', 'copilot#Next()', { noremap = true, silent = true })
-    vim.api.nvim_set_keymap('i', '<C-P>', 'copilot#Previous()', { noremap = true, silent = true })
-    -- additional behavior
-    vim.g.copilot_auto_trigger = false  -- Automatically trigger suggestions as you type
-    vim.g.copilot_accept_key = '<C-l>' -- Use <C-l> to accept suggestions
-  end 
 },
   -- LaTex Editor (VimTeX)
 {
@@ -406,22 +377,6 @@ return {
     }
   end,
 },
-
-  -- ChatGPT 
-{
-  "dreamsofcode-io/ChatGPT.nvim",
-  event = "VeryLazy",
-  dependencies = {
-      "MunifTanjim/nui.nvim",
-      "nvim-lua/plenary.nvim",
-      "nvim-telescope/telescope.nvim"
-  },
-  config = function()
-      require("chatgpt").setup({
-          api_key_cmd = "echo $API_KEY"
-      })
-  end,
-  },
   -- File Explorer
   {
   'kyazdani42/nvim-tree.lua'
@@ -637,35 +592,14 @@ return {
     
     -- custom logo
     dashboard.section.header.val = {
-      [[                                                                       ]],
-	    [[                                                                     ]],
-	    [[       ████ ██████           █████      ██                     ]],
-	    [[      ███████████             █████                             ]],
-	    [[      █████████ ███████████████████ ███   ███████████   ]],
-	    [[     █████████  ███    █████████████ █████ ██████████████   ]],
-	    [[    █████████ ██████████ █████████ █████ █████ ████ █████   ]],
-	    [[  ███████████ ███    ███ █████████ █████ █████ ████ █████  ]],
-	    [[ ██████  █████████████████████ ████ █████ █████ ████ ██████ ]],
-	    [[                                                                       ]],
-      [[                                                                       ]],
---	    [[  ██████   █████                   █████   █████  ███                  ]],
---	    [[ ░░██████ ░░███                   ░░███   ░░███  ░░░                   ]],
---	    [[  ░███░███ ░███   ██████   ██████  ░███    ░███  ████  █████████████   ]],
---	    [[  ░███░░███░███  ███░░███ ███░░███ ░███    ░███ ░░███ ░░███░░███░░███  ]],
---	    [[  ░███ ░░██████ ░███████ ░███ ░███ ░░███   ███   ░███  ░███ ░███ ░███  ]],
---	    [[  ░███  ░░█████ ░███░░░  ░███ ░███  ░░░█████░    ░███  ░███ ░███ ░███  ]],
---	    [[  █████  ░░█████░░██████ ░░██████     ░░███      █████ █████░███ █████ ]],
---	    [[ ░░░░░    ░░░░░  ░░░░░░   ░░░░░░       ░░░      ░░░░░ ░░░░░ ░░░ ░░░░░  ]],
---	    [[                                                                       ]],
---      [[⣿⣿⣿⣿⣿⣶⣄⣠⣴⣶⣶⣦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⡇⠀⣿⣿⠆⢰⣿⣷⠀ ]],
---      [[⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⢀⣄⣀⠀⠀⠀⣀⣠⣄⣀⣀⣀⠀⠸⣿⣿⠀⠀⠀⢀⡀⠀⣀⡀⠀⠀⠀⠀⣀⣠⣄⣸⣿⡇⠀⢈⣉⡀⠀⣉⣁⠀ ]],
---      [[⠛⠿⣿⣿⣿⣿⣿⣷⣹⣿⣿⣿⣧⠀⣰⣷⠀⠘⠿⣿⠇⠀⣾⣿⠿⠻⢿⣿⣿⠀⠀⣿⣿⠀⢀⣾⣿⡇⠀⢿⣿⣦⡀⢀⣾⣿⠟⠻⢿⣿⣿⠀⢸⣿⡇⠀⣿⣿⡆ ]],
---      [[⠀⢸⣿⣿⣿⡛⣿⣿⣷⣿⣿⣿⠟⠀⣿⣿⠀⠀⠀⠀⠀⢸⣿⡏⠀⠀⠀⢻⣿⡆⠀⢹⣿⡇⢸⣿⡟⠀⠀⠀⠹⣿⣧⢸⣿⡏⠀⠀⠀⣿⣿⡄⠈⣿⣿⠀⢸⣿⡇ ]],
---      [[⠀⠘⠿⣿⣿⣿⣾⣿⣿⣿⠏⠁⠀⠀⢻⣿⣧⡀⠀⠀⣀⠀⣿⣿⣄⠀⠀⢸⣿⣇⠀⢸⣿⣧⠘⣿⣿⣄⠀⠀⣠⣿⡟⠘⣿⣿⣄⠀⠀⢻⣿⡇⠀⣿⣿⡄⠘⣿⣧ ]],
---      [[⠀⠀  ⢸⣿⣿⣿⡏⣿⠇⠀⠀⠀⠀⠙⠿⣿⣿⣿⡿⠆⠈⠻⢿⣿⠀⠘⣿⣿⣷⠘⣿⣿⠀⠘⠻⣿⡄⠀⣿⠿⠁⠀⠘⠿⣿⣿⠀⠸⣿⡷⠀⢻⣿⡇⠀⣿⣿⠀]],
---      [[                                                            ]],
---      [[                       𝒸𝒶𝓁𝑜𝒹𝒾𝒾 𝓈𝓉𝓊𝒹𝒾𝑜𝓈 🐝                   ]],
---      [[                                                            ]],
+
+      [[⣿⣿⣿⣿⣿⣶⣄⣠⣴⣶⣶⣦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⣿⡇⠀⣿⣿⠆⢰⣿⣷⠀ ]],
+      [[⣾⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⢀⣄⣀⠀⠀⠀⣀⣠⣄⣀⣀⣀⠀⠸⣿⣿⠀⠀⠀⢀⡀⠀⣀⡀⠀⠀⠀⠀⣀⣠⣄⣸⣿⡇⠀⢈⣉⡀⠀⣉⣁⠀ ]],
+      [[⠛⠿⣿⣿⣿⣿⣿⣷⣹⣿⣿⣿⣧⠀⣰⣷⠀⠘⠿⣿⠇⠀⣾⣿⠿⠻⢿⣿⣿⠀⠀⣿⣿⠀⢀⣾⣿⡇⠀⢿⣿⣦⡀⢀⣾⣿⠟⠻⢿⣿⣿⠀⢸⣿⡇⠀⣿⣿⡆ ]],
+      [[⠀⢸⣿⣿⣿⡛⣿⣿⣷⣿⣿⣿⠟⠀⣿⣿⠀⠀⠀⠀⠀⢸⣿⡏⠀⠀⠀⢻⣿⡆⠀⢹⣿⡇⢸⣿⡟⠀⠀⠀⠹⣿⣧⢸⣿⡏⠀⠀⠀⣿⣿⡄⠈⣿⣿⠀⢸⣿⡇ ]],
+      [[⠀⠘⠿⣿⣿⣿⣾⣿⣿⣿⠏⠁⠀⠀⢻⣿⣧⡀⠀⠀⣀⠀⣿⣿⣄⠀⠀⢸⣿⣇⠀⢸⣿⣧⠘⣿⣿⣄⠀⠀⣠⣿⡟⠘⣿⣿⣄⠀⠀⢻⣿⡇⠀⣿⣿⡄⠘⣿⣧ ]],
+      [[⠀⠀  ⢸⣿⣿⣿⡏⣿⠇⠀⠀⠀⠀⠙⠿⣿⣿⣿⡿⠆⠈⠻⢿⣿⠀⠘⣿⣿⣷⠘⣿⣿⠀⠘⠻⣿⡄⠀⣿⠿⠁⠀⠘⠿⣿⣿⠀⠸⣿⡷⠀⢻⣿⡇⠀⣿⣿⠀]],
+
     }
     
     -- Create a function to generate git contribution heatmap
@@ -1928,6 +1862,8 @@ return {
           "mypy",
           "debugpy",
         },
+        -- auto_update = false,
+        -- run_on_start = false,
       })
     end,
   },

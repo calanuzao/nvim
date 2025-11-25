@@ -1,1 +1,3 @@
-plugin/*
+/bookmarks
+.DS_Store
+.style.toml

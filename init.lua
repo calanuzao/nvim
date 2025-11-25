@@ -8,10 +8,4 @@ Commands: :Maps | :DSP | :Atheme
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Ghostty Tab Info
-if vim.fn.getenv("TERM_PROGRAM") == "ghostty" then
-  vim.opt.title = true
-  vim.opt.titlestring = "%{fnamemodify(getcwd(), ':t')}"
-end
-
 require("config").setup()

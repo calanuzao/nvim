@@ -115,19 +115,19 @@ return {
       ensure_installed = {
         -- Web Development
         -- "tsserver",           -- TypeScript (commented out - may be deprecated)
-        "eslint",                -- JavaScript/TypeScript linting
-        "html",                  -- HTML language server
-        "tailwindcss",           -- Tailwind CSS
-        "jsonls",                -- JSON language server
+        -- "eslint",                -- JavaScript/TypeScript linting
+        -- "html",                  -- HTML language server
+        -- "tailwindcss",           -- Tailwind CSS
+        -- "jsonls",                -- JSON language server
         
         -- Systems Programming
-        "rust_analyzer",         -- Rust language server
-        "bashls",               -- Bash language server
-        "dockerls",             -- Docker language server
+        -- "rust_analyzer",         -- Rust language server
+        -- "bashls",               -- Bash language server
+        -- "dockerls",             -- Docker language server
         
         -- JVM Languages
-        "kotlin_language_server", -- Kotlin
-        "jdtls",                -- Java
+        -- "kotlin_language_server", -- Kotlin
+        -- "jdtls",                -- Java
         
         -- Scripting Languages
         "lua_ls",               -- Lua language server
@@ -135,7 +135,7 @@ return {
         "elixirls",             -- Elixir language server
         
         -- DevOps & Infrastructure
-        "tflint",               -- Terraform linting
+        -- "tflint",               -- Terraform linting
         
         -- Documentation
         "marksman",             -- Markdown language server

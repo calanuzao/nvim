@@ -11,7 +11,7 @@ Note: Leader keys are set in init.lua before lazy.nvim loads.
 --]]
 
 -- Python path for Neovim (preserved from original)
-vim.g.python3_host_prog = "/opt/homebrew/Caskroom/miniconda/base/envs/neovim/bin/python3"
+vim.g.python3_host_prog = "/usr/bin/python3"
 
 --[[
 ================================================================================
